@@ -948,7 +948,7 @@ def using_gemini_api(raw_html_data, log_callback=None):
     # 본문 내용 Gemini API로 정렬
     log_print("메일 본문 내용을 정렬합니다...", log_callback)
 
-    TARGET_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-pro-preview")
+    TARGET_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-argon")
     log_print(f"[Gemini] 뉴스레터 큐레이션을 시작합니다... (Model: {TARGET_MODEL})", log_callback)
 
     if not GOOGLE_API_KEY:
