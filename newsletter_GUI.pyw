@@ -398,22 +398,24 @@ class AutomationGUI:
             news_url4 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20-%EB%A7%A5%EC%A3%BC%20-%EC%A0%84%EC%82%B0%EC%9E%A5%EC%95%A0%20-%EC%BD%94%EC%8A%A4%ED%94%BC&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             #금융 +보안 -who
             news_url5 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EA%B8%88%EC%9C%B5%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EB%B3%B4%EC%95%88%20-Who&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
+            #금융 + 해킹 + 침해
+            news_url6 = f'https://search.naver.com/search.naver?sm=tab_hty.top&where=news&ssc=tab.news.all&query=%EA%B8%88%EC%9C%B5+%2B%ED%95%B4%ED%82%B9+%2B%EC%B9%A8%ED%95%B4&oquery=%EA%B8%88%EC%9C%B5+%2B%ED%95%B4%ED%82%B9+%2B%EC%B0%A8%ED%95%B4&tqi=jXE4WsqpsW4ssBHce28-477058&ackey=qxzi4tvk&nso=so%3Ar%2Cp%3A%7Bnso_val%7D&de=%7Bde_val%7D&ds=%7Bds_val%7D&mynews=0&office_category=0&office_section_code=0&office_type=0&pd=%7Bperiod%7D&photo=0&service_area=0&sort=0'
             #증권사 +핀테크 +AI
-            news_url6 = f'https://search.naver.com/search.naver?sm=tab_hty.top&where=news&ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C+%ED%95%80%ED%85%8C%ED%81%AC+AI&oquery=%EC%A6%9D%EA%B6%8C+%2B%ED%95%80%ED%85%8C%ED%81%AC+%2BAI&tqi=jf%2B52dqpsW4ssBbgwqK-092016&ackey=6ewqbv0z&nso=so%3Ar%2Cp%3A{nso_val}'
+            news_url7 = f'https://search.naver.com/search.naver?sm=tab_hty.top&where=news&ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C+%ED%95%80%ED%85%8C%ED%81%AC+AI&oquery=%EC%A6%9D%EA%B6%8C+%2B%ED%95%80%ED%85%8C%ED%81%AC+%2BAI&tqi=jf%2B52dqpsW4ssBbgwqK-092016&ackey=6ewqbv0z&nso=so%3Ar%2Cp%3A{nso_val}'
             #증권사 +금감원
-            news_url7 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EA%B8%88%EA%B0%90%EC%9B%90&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
+            news_url8 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EA%B8%88%EA%B0%90%EC%9B%90&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             # 노란봉투법
-            news_url8 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EB%85%B8%EB%9E%80%EB%B4%89%ED%88%AC%EB%B2%95&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
+            news_url9 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EB%85%B8%EB%9E%80%EB%B4%89%ED%88%AC%EB%B2%95&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
 
             ssl._create_default_https_context = ssl._create_unverified_context
 
             news_dict = []
 
             idx_item = 0
-            while idx_item < 8:
+            while idx_item < 9:
 
-                category_names = ["증권사 서비스 도입", "전산장애/오류", "유안타증권", "클라우드", "금융 보안", "핀테크/AI", "금융감독원", "노란봉투법"]
-                self.add_log(f"진행 중... ({idx_item+1}/8) {category_names[idx_item]} 검색")
+                category_names = ["증권사 서비스 도입", "전산장애/오류", "유안타증권", "클라우드", "금융 보안", "금융 해킹 침해", "핀테크/AI", "금융감독원", "노란봉투법"]
+                self.add_log(f"진행 중... ({idx_item+1}/9) {category_names[idx_item]} 검색")
                 
                 if idx_item == 0:
                     req = requests.get(news_url1, headers=headers, verify=False)
@@ -431,6 +433,8 @@ class AutomationGUI:
                     req = requests.get(news_url7, headers=headers, verify=False)
                 elif idx_item == 7:
                     req = requests.get(news_url8, headers=headers, verify=False)
+                elif idx_item == 8:
+                    req = requests.get(news_url9, headers=headers, verify=False)
                 
                 req.raise_for_status()
                 soup = BeautifulSoup(req.text, 'html.parser')
@@ -927,6 +931,67 @@ class AutomationGUI:
                             count_item8 = sum(1 for item in news_dict if item['news_group'] == 'item8')
                             if count_item8 >= news_num:
                                 break
+
+                    elif idx_item == 8:
+                        for n in headline_spans:
+                            news_group = 'item9'
+                            a_tag = n.find_parent('a', href=True)
+                            news_title = n.get_text()
+                            news_URL = a_tag['href']
+                            
+                            # 기사 전체 블럭 탐색 (최상위 부모)
+                            outer_block = n
+                            for _ in range(10):  # 최대 10단계까지 위로 탐색
+                                outer_block = outer_block.parent
+                                if outer_block is None:
+                                    break
+                                if outer_block.select_one('div.sds-comps-profile-source'):
+                                    break
+
+                            if outer_block is None:
+                                continue
+                            
+                            # 언론사 이름
+                            press_name_tag = outer_block.select_one('span.sds-comps-text-weight-sm span')
+                            press_name = press_name_tag.get_text() if press_name_tag else None
+
+                            # 언론사 이미지
+                            press_img_tag = outer_block.select_one('div.sds-comps-image-circle img')
+                            press_img_URL = press_img_tag.get('src') if press_img_tag else None
+
+                            # 게시 시간
+                            time_tag = outer_block.select_one('span.sds-comps-profile-info-subtext span')
+                            news_before = time_tag.get_text(strip=True) if time_tag else None
+                            
+                            # "전"이 포함되지 않았다면, 한 번 더 시도
+                            if '전' not in news_before:
+                                second_time_tag = outer_block.select('span.sds-comps-profile-info-subtext span')
+                                if len(second_time_tag) > 1:
+                                    news_before = second_time_tag[1].get_text().strip()
+                                else:
+                                    news_before = ''
+
+                            # 여전히 "전"이 없으면 공백으로 설정
+                            if '전' not in news_before:
+                                news_before = ''
+                            
+                            # 뉴스 내용
+                            summary_tag = outer_block.select_one('span.sds-comps-text-type-body1')
+                            news_contents = summary_tag.get_text() if summary_tag else None
+                                    
+                            news_dict.append({'news_group': news_group, 'news_title': news_title, 'news_URL': news_URL, 'press_img_URL': press_img_URL, 'press_name': press_name, 'news_before': news_before, 'news_contents': news_contents})
+                            
+                            # 중복 기사 입력 방지
+                            if len(news_dict)-1 > 0:
+                                l = 0
+                                for t in news_dict:
+                                    l += 1
+                                    if l < len(news_dict)-1 and (news_title == t['news_title'] or news_URL == t['news_URL']):
+                                        del news_dict[len(news_dict)-1]
+                            
+                            count_item9 = sum(1 for item in news_dict if item['news_group'] == 'item9')
+                            if count_item9 >= news_num:
+                                break
                         
                 idx_item += 1
                         
@@ -938,6 +1003,7 @@ class AutomationGUI:
             count_item6 = sum(1 for item in news_dict if item['news_group'] == 'item6')
             count_item7 = sum(1 for item in news_dict if item['news_group'] == 'item7')
             count_item8 = sum(1 for item in news_dict if item['news_group'] == 'item8')
+            count_item9 = sum(1 for item in news_dict if item['news_group'] == 'item9')
 
             print('크롤링 완료')
             self.add_log("뉴스 수집 완료. HTML 생성 중...")
@@ -1082,7 +1148,7 @@ class AutomationGUI:
                                                     <tr>
                                 <td align= "center">
                                                         <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
-                                                        <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #증권사 + 핀테크 + AI </span></h2><br><br>
+                                                        <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #금융 + 해킹 + 침해 </span></h2><br><br>
                                                         </td>
                                                         </tr>
                                 <tr>
@@ -1097,7 +1163,7 @@ class AutomationGUI:
                                                     <tr>
                                 <td align= "center">
                                                         <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
-                                                        <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #증권사 + 금융감독원 </span></h2><br><br>
+                                                        <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #증권사 + 핀테크 + AI </span></h2><br><br>
                                                         </td>
                                                         </tr>
                                 <tr>
@@ -1112,6 +1178,21 @@ class AutomationGUI:
                                                     <tr>
                                 <td align= "center">
                                                         <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
+                                                        <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #증권사 + 금융감독원 </span></h2><br><br>
+                                                        </td>
+                                                        </tr>
+                                <tr>
+                                                        <td align= "left">'''
+
+                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+
+                elif count_item9 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7+count_item8+count_item9:
+                    if i == count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7+count_item8:
+                        email_text += '''</td>
+                                                    </tr><tr><td><br></td></tr>
+                                                    <tr>
+                                <td align= "center">
+                                                        <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
                                                         <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #노란봉투법 </span></h2><br><br>
                                                         </td>
                                                         </tr>
@@ -1119,7 +1200,7 @@ class AutomationGUI:
                                                         <td align= "left">'''
 
                     email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
-                  
+
                 if i == len(news_dict)-1:
                     email_text += '''</td>
                                                     </tr>
@@ -1127,7 +1208,7 @@ class AutomationGUI:
                                 <td align= "center">
                                                         <br><br><img src="'''+ img_footer +'''" alt="End_Bar" width="800"  height="55"/>
                                                         <p style="color:#A4A4A4; text-align:left";> 발행인 :  유안타증권 IT전략팀</p>
-                                                        <p style="color:#A4A4A4; text-align:left";> 이메일주소 :  taewon.noh@yuantakorea.com</p>
+                                                        <p style="color:#A4A4A4; text-align:left";> 이메일주소 :  soonho.an@yuantakorea.com</p>
                                                         <p style="color:#A4A4A4; text-align:left";> Copyright. 2024. taewon.Noh. All rights reserved.</p>
                                                         </td>
                                                         </tr>
