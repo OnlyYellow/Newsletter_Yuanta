@@ -438,12 +438,17 @@ class AutomationGUI:
                 
                 req.raise_for_status()
                 soup = BeautifulSoup(req.text, 'html.parser')
-                
-                table = soup.find('ul',{'class' : 'list_news'})
-                # 검색된 기사가 존재할 시 추출 시작
-                if table is not None:                    
-                    headline_spans = soup.select('span.sds-comps-text-type-headline1')
 
+                headline_spans = soup.select('span.sds-comps-text-type-headline1')
+                print(f"\n[카테고리 {idx_item + 1}] 기사 발견: {len(headline_spans)}건")
+                print(f"[{category_names[idx_item]}]")
+                print(f"요청 URL: {req.url}")
+                print(f"HTTP 상태: {req.status_code}")
+                print(f"HTML 크기: {len(req.text)}")
+                print(f"페이지 제목: {soup.title}")
+                print(f"기사 발견: {len(headline_spans)}건")
+
+                if headline_spans:
                     if idx_item == 0:
                         for n in headline_spans:
                             news_group = 'item1'
