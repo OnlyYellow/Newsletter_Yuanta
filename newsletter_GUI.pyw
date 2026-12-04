@@ -388,7 +388,7 @@ class AutomationGUI:
                 nso_val = '1d'
                 self.add_log("일반 평일 검색 (1일간)")
 
-            #증권사 +서비스 +도입 -who -칼럼 -전산장애
+            #증권사 +서비스 +도입 -who -칼럼 -실적 -전산장애
             news_url1 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EC%84%9C%EB%B9%84%EC%8A%A4%20%2B%EB%8F%84%EC%9E%85%20-who%20-%EC%8B%A4%EC%A0%81%20-%EC%B9%BC%EB%9F%BC%20-%EC%A0%84%EC%82%B0%EC%9E%A5%EC%95%A0&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             #증권사 +장애 +오류 -who -장애인
             news_url2 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EC%9E%A5%EC%95%A0%20%2B%EC%98%A4%EB%A5%98%20-who%20-%EC%9E%A5%EC%95%A0%EC%9D%B8&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
@@ -397,11 +397,11 @@ class AutomationGUI:
             #증권사 +클라우드 -맥주 -전산장애 -코스피
             news_url4 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20-%EB%A7%A5%EC%A3%BC%20-%EC%A0%84%EC%82%B0%EC%9E%A5%EC%95%A0%20-%EC%BD%94%EC%8A%A4%ED%94%BC&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             #금융 +보안 -who
-            news_url5 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EA%B8%88%EC%9C%B5%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EB%B3%B4%EC%95%88%20-Who&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
-            #금융 + 해킹 + 침해
-            news_url6 = f'https://search.naver.com/search.naver?sm=tab_hty.top&where=news&ssc=tab.news.all&query=%EA%B8%88%EC%9C%B5+%2B%ED%95%B4%ED%82%B9+%2B%EC%B9%A8%ED%95%B4&oquery=%EA%B8%88%EC%9C%B5+%2B%ED%95%B4%ED%82%B9+%2B%EC%B0%A8%ED%95%B4&tqi=jXE4WsqpsW4ssBHce28-477058&ackey=qxzi4tvk&nso=so%3Ar%2Cp%3A%7Bnso_val%7D&de=%7Bde_val%7D&ds=%7Bds_val%7D&mynews=0&office_category=0&office_section_code=0&office_type=0&pd=%7Bperiod%7D&photo=0&service_area=0&sort=0'
+            news_url5 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EA%B8%88%EC%9C%B5%20%2B%EB%B3%B4%EC%95%88%20-who&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
+            #금융 +해킹 +침해
+            news_url6 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EA%B8%88%EC%9C%B5%20%2B%ED%95%B4%ED%82%B9%20%2B%EC%B9%A8%ED%95%B4&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             #증권사 +핀테크 +AI
-            news_url7 = f'https://search.naver.com/search.naver?sm=tab_hty.top&where=news&ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C+%ED%95%80%ED%85%8C%ED%81%AC+AI&oquery=%EC%A6%9D%EA%B6%8C+%2B%ED%95%80%ED%85%8C%ED%81%AC+%2BAI&tqi=jf%2B52dqpsW4ssBbgwqK-092016&ackey=6ewqbv0z&nso=so%3Ar%2Cp%3A{nso_val}'
+            news_url7 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%ED%95%80%ED%85%8C%ED%81%AC%20%2BAI&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             #증권사 +금감원
             news_url8 = f'https://search.naver.com/search.naver?ssc=tab.news.all&query=%EC%A6%9D%EA%B6%8C%EC%82%AC%20%2B%EA%B8%88%EA%B0%90%EC%9B%90&sm=tab_opt&sort=0&photo=0&field=0&pd={period}&ds={ds_val}&de={de_val}&docid=&qdt=1&related=0&mynews=0&office_type=0&office_section_code=0&news_office_checked=&nso=so%3Ar%2Cp%3A{nso_val}&is_sug_officeid=0&office_category=0&service_area=0'
             # 노란봉투법
