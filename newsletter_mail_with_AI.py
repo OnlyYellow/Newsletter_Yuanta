@@ -6,7 +6,7 @@ from selenium.webdriver.edge.options import Options
 
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, NoAlertPresentException
+from selenium.common.exceptions import TimeoutException, NoAlertPresentException, UnexpectedAlertPresentException
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
@@ -184,6 +184,7 @@ def parse_and_enrich_data(html_content, log_callback=None):
 def driver_init(log_callback=None):
     # edge driver 옵션 설정
     edge_options = Options()
+    edge_options.set_capability("unhandledPromptBehavior", "accept") # 예상하지 못한 팝업창 자동 허용
     edge_options.add_experimental_option("detach", True) # 브라우저가 자동으로 닫히지 않도록 설정
     edge_options.add_argument("--start-maximized") # 창 최대화 옵션 추가
     edge_options.add_argument("--ignore-certificate-errors") # 인증서 오류 무시 옵션 추가
@@ -284,39 +285,77 @@ def login(driver, emp_no, user_pw, log_callback=None):
         # Enter 키로 로그인
         pw_input.send_keys(Keys.RETURN)
         log_print("[성공] 로그인 시도(엔터)", log_callback)
-        time.sleep(5)  # 로그인 처리 대기
+
+        # 로그인 후 팝업 발생 여부 확인
+        try:
+            WebDriverWait(driver, 5, poll_frequency=0.2).until(
+                EC.alert_is_present()
+            )
+        except TimeoutException:
+            pass
     except TimeoutException:
         log_print("[실패] ID 입력창을 찾지 못했습니다.", log_callback)
     except Exception as e:
         log_print(f"[오류] ID 입력 중 오류가 발생했습니다.: {e}", log_callback)
 
+def check_mailbox_alert(driver, log_callback=None):
+    # 메일 사용량 경고 팝업 확인
+    try:
+        alert = driver.switch_to.alert
+        message = "".join(alert.text.split())
+    except NoAlertPresentException:
+        return False
+
+    # 메일 사용량 관련 경고인지 확인
+    if not re.fullmatch(
+        r"메일사용량이(?:9[0-9]|100)%이상되었습니다[.]?(?:불필요한메일을정리하십시오[.]?)?",
+        message
+    ):
+        raise RuntimeError(
+            "메일 사용량 경고 외의 알림이 표시되었습니다. "
+            "i-mail 창에서 직접 확인해주세요."
+        )
+
+    # 확인 버튼 클릭
+    alert.accept()
+    log_print("[성공] 메일 사용량 경고의 확인 버튼을 눌렀습니다.", log_callback)
+    return True
 
 def click_email(driver, log_callback=None):
     # 메일쓰기 버튼 클릭
     log_print("메일쓰기 버튼을 클릭합니다...", log_callback)
 
-    try:
-        # 프레임 재진입
-        driver.switch_to.default_content()  # 기본 콘텐츠로 전환
-        WebDriverWait(driver, 20).until(
-            EC.frame_to_be_available_and_switch_to_it((By.NAME, "main"))
-        )
-        log_print("[성공] main 프레임으로 재전환했습니다.", log_callback)
+    deadline = time.monotonic() + 40
+    while time.monotonic() < deadline:
+        try:
+            # 메일 사용량 팝업 확인 및 처리
+            check_mailbox_alert(driver, log_callback)
+            # 프레임 재진입
+            driver.switch_to.default_content()  # 기본 콘텐츠로 전환
+            WebDriverWait(driver, min(20, deadline - time.monotonic())).until(
+                EC.frame_to_be_available_and_switch_to_it((By.NAME, "main"))
+            )
+            log_print("[성공] main 프레임으로 재전환했습니다.", log_callback)
 
-        # 메일쓰기 버튼 찾기 및 클릭
-        write_btn = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.CSS_SELECTOR, "span.egate_btn_write"))
-        )
-        write_btn.click()
+            # 메일쓰기 버튼 찾기 및 클릭
+            write_btn = WebDriverWait(driver, min(20, deadline - time.monotonic())).until(
+                EC.element_to_be_clickable((By.CSS_SELECTOR, "span.egate_btn_write"))
+            )
+            write_btn.click()
+        except UnexpectedAlertPresentException:
+            if not check_mailbox_alert(driver, log_callback):
+                raise
+            continue  # 팝업 처리 후 다시 시도
+        except TimeoutException as exc:
+            raise RuntimeError("로그인 후 main 프레임 또는 메일쓰기 버튼을 찾지 못했습니다.") from exc
         log_print("[성공] 메일쓰기 버튼을 클릭했습니다.", log_callback)
         time.sleep(5)  # 메일쓰기 창 로딩 대기
-    except TimeoutException:
-        log_print("[실패] 메일쓰기 버튼을 찾지 못했습니다.", log_callback)
-        return False
-    except Exception as e:
-        log_print(f"[오류] 메일쓰기 버튼 클릭 중 오류가 발생했습니다.: {e}", log_callback)
-        return False
 
+        # 추가 팝업 확인
+        check_mailbox_alert(driver, log_callback)
+        return True
+
+    raise RuntimeError("메일쓰기 화면으로 이동하는 중 대기 시간이 초과되었습니다.")
 
 def prepare_email_header(driver, log_callback=None):
     # 정보 입력
