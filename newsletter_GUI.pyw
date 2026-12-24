@@ -1085,7 +1085,23 @@ class AutomationGUI:
                                     <tr>
                                                         <td align= "left">'''
                     
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
                         
                 elif count_item2 > 0 and i < count_item1+count_item2:
                     if i == count_item1:
@@ -1100,7 +1116,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
                     
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
                        
                 elif count_item3 > 0 and i < count_item1+count_item2+count_item3:
                     if i == count_item1+count_item2:
@@ -1115,7 +1147,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
                        
                 elif count_item4 > 0 and i < count_item1+count_item2+count_item3+count_item4:
                     if i == count_item1+count_item2+count_item3:
@@ -1130,7 +1178,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
                      
                 elif count_item5 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5:
                     if i == count_item1+count_item2+count_item3+count_item4:
@@ -1145,7 +1209,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
                      
                 elif count_item6 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6:
                     if i == count_item1+count_item2+count_item3+count_item4+count_item5:
@@ -1160,7 +1240,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
                   
                 elif count_item7 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7:
                     if i == count_item1+count_item2+count_item3+count_item4+count_item5+count_item6:
@@ -1175,7 +1271,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
 
                 elif count_item8 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7+count_item8:
                     if i == count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7:
@@ -1190,7 +1302,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
 
                 elif count_item9 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7+count_item8+count_item9:
                     if i == count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7+count_item8:
@@ -1205,7 +1333,23 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    email_text += (
+                        '<span style="font-size:14pt;font-weight:bold;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
+                        'style="color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a> ↗</span><br>'
+
+                        '<span style="font-size:10pt;color:#61728a;">'
+                        f'{escape(item.get("press_name") or "")} '
+                        f'{escape(item.get("news_before") or "")}</span>'
+
+                        '<div class="news-summary" '
+                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
+                        f'{escape(summary)}</div><br>'
+                    )
 
                 if i == len(news_dict)-1:
                     email_text += '''</td>
