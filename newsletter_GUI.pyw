@@ -8,10 +8,10 @@ from datetime import timedelta
 import threading
 import time
 import os
-# import requests
-# import ssl
-# import pyperclip
-# from bs4 import BeautifulSoup
+import requests
+import ssl
+import pyperclip
+from bs4 import BeautifulSoup
 from holidays.countries.south_korea import SouthKorea
 from html import escape
 
