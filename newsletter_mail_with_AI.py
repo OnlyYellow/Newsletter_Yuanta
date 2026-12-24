@@ -920,6 +920,9 @@ def apply_gemini_decisions_to_html(raw_html_data, result_dict, log_callback=None
             remove_empty_section_rows(section)
             continue
 
+        count_tag = section["header_tr"].select_one("span.section-count")
+        if count_tag is not None:
+            count_tag.string = f"{len(final_articles)}건"
         article_td = section["article_td"]
         article_td.clear()
 
