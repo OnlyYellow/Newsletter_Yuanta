@@ -1019,6 +1019,7 @@ class AutomationGUI:
             img_header_pic = self.image_to_base64(resource_path("images/Newsletter_Yuanta.jpg"))
             img_divider = self.image_to_base64(resource_path("images/Divider_Bar.png"))
             img_footer = self.image_to_base64(resource_path("images/End_Bar.png"))
+            font = "font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', Arial, sans-serif;"
 
             email_text = '''
                         <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -1085,7 +1086,6 @@ class AutomationGUI:
                                     <tr>
                                                         <td align= "left">'''
                     
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1116,7 +1116,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
                     
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1147,7 +1146,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1178,7 +1176,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1209,7 +1206,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1240,7 +1236,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1271,7 +1266,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1302,7 +1296,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1333,7 +1326,6 @@ class AutomationGUI:
                                 <tr>
                                                         <td align= "left">'''
 
-                    # email_text += '''<span style="font-family:'Gothic';"><b><br><a href = "'''+news_dict[i]['news_URL']+'''" target="_blank" style="text-decoration:none !important; color:#3333cc !important; border-bottom:none !important;">&bull;&nbsp;&nbsp;&nbsp;&nbsp;'''+news_dict[i]['news_title']+ '''</a> &nbsp;</b></span><span style="font-family: David, &quot;Noto Sans KR&quot;, sans-serif; font-size: 9pt; color: rgb(164, 164, 164);">''' ' ( '+news_dict[i]['press_name']+ ' , '+news_dict[i]['news_before'] +' )' '''</span><br><br>'''
                     item = news_dict[i]
                     summary = " ".join((item.get("news_contents") or "").split())
                     email_text += (
@@ -1352,26 +1344,42 @@ class AutomationGUI:
                     )
 
                 if i == len(news_dict)-1:
-                    email_text += '''</td>
-                                                    </tr>
-                                                    <tr>
-                                <td align= "center">
-                                                        <br><br><img src="'''+ img_footer +'''" alt="End_Bar" width="800"  height="55"/>
-                                                        <p style="color:#A4A4A4; text-align:left";> 발행인 :  유안타증권 IT전략팀</p>
-                                                        <p style="color:#A4A4A4; text-align:left";> 이메일주소 :  soonho.an@yuantakorea.com</p>
-                                                        <p style="color:#A4A4A4; text-align:left";> Copyright. 2024. taewon.Noh. All rights reserved.</p>
-                                                        </td>
-                                                        </tr>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table></body>'''
+                #     email_text += '''</td>
+                #                                     </tr>
+                #                                     <tr>
+                #                 <td align= "center">
+                #                                         <br><br><img src="'''+ img_footer +'''" alt="End_Bar" width="800"  height="55"/>
+                #                                         <p style="color:#A4A4A4; text-align:left";> 발행인 :  유안타증권 IT전략팀</p>
+                #                                         <p style="color:#A4A4A4; text-align:left";> 이메일주소 :  soonho.an@yuantakorea.com</p>
+                #                                         <p style="color:#A4A4A4; text-align:left";> Copyright. 2024. taewon.Noh. All rights reserved.</p>
+                #                                         </td>
+                #                                         </tr>
+                #                                     </tr>
+                #                                 </tbody>
+                #                             </table>
+                #                         </td>
+                #                     </tr>
+                #                 </table>
+                #             </td>
+                #         </tr>
+                #     </tbody>
+                # </table></body>'''
+                    email_text += f'''
+                        </td></tr>
+                        </tbody></table>
+                        <img src="{img_footer}" alt="End_Bar" width="668" style="display:block; width:100%; height:auto; border:0; margin-top:10px;">
+                        <div style="{font}font-size:13px;line-height:22px;color:#52647a;padding:6px 0 26px;">
+                            <b style="color:#213854;">유안타증권 IT전략팀</b>&nbsp; · &nbsp;Since 2021.10<br>
+                            본 메일은 키워드 뉴스 검색으로 발행되는 유안타증권 IT본부 뉴스레터입니다.<br>
+                            개선 의견이나 불편 사항은 회신해 주시기 바랍니다.<br>
+                            이메일주소 : soonho.an@yuantakorea.com<br>
+                            Copyright. 2024. taewon.Noh. All rights reserved.
+                        </div>
+                        </td></tr></table>
+                        </td></tr></table>
+                        </body>
+                    '''
+
                 
                 i += 1
 
