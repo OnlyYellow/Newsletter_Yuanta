@@ -1021,87 +1021,101 @@ class AutomationGUI:
             img_footer = self.image_to_base64(resource_path("images/End_Bar.png"))
             font = "font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', Arial, sans-serif;"
 
-            email_text = '''
-                        <link href="https://fonts.googleapis.com" rel="preconnect">
-            <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="">
-            <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&amp;display=swap" rel="stylesheet"> 
-            <style> a { color: #3333cc;  text-decoration: none;  }
-                    a:visited { color: #995466;    } </style> 
-            <body>
-                <table width="100%">
-                    <tbody>
-                        <tr>
-                            <td class="wrapper" width="800" align="center"><table width="100%">
-<tbody>
-<tr>
-<td class="wrapper" width="800" align="center"> <!-- Header image --> 
-<table class="section header" cellpadding="0" cellspacing="0" width="800">
-<tbody>
-<tr>
-<td class="column" width="600"> <!-- Left side with image and text --> 
-<table class="">
-<tbody>
-<tr>
-<td align="left"> <img src="'''+ img_header +'''" alt="Newsletter_Title" width="600" /> 
-<h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 20pt;"> 금융 &amp; IT 뉴스 클리핑 Weekly </span><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 12pt;">('''+ establish_date + ''')</span></h2> <span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 11pt; color:#008080; text-align:left;"><br />
-본 메일은 키워드 뉴스 검색으로 발행되는 유안타증권 IT본부 뉴스레터 입니다. <br />
- 개선 의견이나 불편 사항은 회신 주시기 바랍니다.</span></td>
-</tr>
-</tbody>
-</table></td>
-<td class="column" width="200"> 
-<p><br /></p> 
-<p><br /></p> 
-<p><br /></p><img src="'''+ img_header_pic +'''" style="border: 0px solid rgb(0, 0, 0); width: 155px; height: 165px; vertical-align: bottom; float: right;" title="" alt="" class="" /><br />
+#             email_text = '''
+#                         <link href="https://fonts.googleapis.com" rel="preconnect">
+#             <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="">
+#             <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&amp;display=swap" rel="stylesheet"> 
+#             <style> a { color: #3333cc;  text-decoration: none;  }
+#                     a:visited { color: #995466;    } </style> 
+#             <body>
+#                 <table width="100%">
+#                     <tbody>
+#                         <tr>
+#                             <td class="wrapper" width="800" align="center"><table width="100%">
+# <tbody>
+# <tr>
+# <td class="wrapper" width="800" align="center"> <!-- Header image --> 
+# <table class="section header" cellpadding="0" cellspacing="0" width="800">
+# <tbody>
+# <tr>
+# <td class="column" width="600"> <!-- Left side with image and text --> 
+# <table class="">
+# <tbody>
+# <tr>
+# <td align="left"> <img src="'''+ img_header +'''" alt="Newsletter_Title" width="600" /> 
+# <h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 20pt;"> 금융 &amp; IT 뉴스 클리핑 Weekly </span><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 12pt;">('''+ establish_date + ''')</span></h2> <span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 11pt; color:#008080; text-align:left;"><br />
+# 본 메일은 키워드 뉴스 검색으로 발행되는 유안타증권 IT본부 뉴스레터 입니다. <br />
+#  개선 의견이나 불편 사항은 회신 주시기 바랍니다.</span></td>
+# </tr>
+# </tbody>
+# </table></td>
+# <td class="column" width="200"> 
+# <p><br /></p> 
+# <p><br /></p> 
+# <p><br /></p><img src="'''+ img_header_pic +'''" style="border: 0px solid rgb(0, 0, 0); width: 155px; height: 165px; vertical-align: bottom; float: right;" title="" alt="" class="" /><br />
  
-<div style="text-align: center;">
-<p><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 9pt; color:#A4A4A4; font-style: italic;"><br />
-<br /><br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
-<p><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 9pt; color:#A4A4A4; font-style: italic;"><br /><br /><br /><br /><br /><br /><br />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;유안타증권 IT전략팀<br />
- &nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;since 2021.10</span></p></div></td>
-</tr>
-</tbody>
-</table> </td>
-</tr>
-</tbody>
-<tbody>
-<tr>
-<td class="wrapper" width="800" align="center"> <!-- Header image --> 
-<table class="section header" cellpadding="0" cellspacing="0" width="800">
-<tbody>'''
+# <div style="text-align: center;">
+# <p><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 9pt; color:#A4A4A4; font-style: italic;"><br />
+# <br /><br />
+# &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
+# <p><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 9pt; color:#A4A4A4; font-style: italic;"><br /><br /><br /><br /><br /><br /><br />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;유안타증권 IT전략팀<br />
+#  &nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;since 2021.10</span></p></div></td>
+# </tr>
+# </tbody>
+# </table> </td>
+# </tr>
+# </tbody>
+# <tbody>
+# <tr>
+# <td class="wrapper" width="800" align="center"> <!-- Header image --> 
+# <table class="section header" cellpadding="0" cellspacing="0" width="800">
+# <tbody>'''
+            date_label = now.strftime('%Y. %m. %d.') + ' (' + '월화수목금토일'[now.weekday()] + ')'
+            email_text = f'''
+                <body style="margin:0;padding:0;background:#edf1f6;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#edf1f6">
+                <tr><td align="center" style="padding:18px 0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff"
+                    style="width:100%;max-width:744px;table-layout:fixed;background:#ffffff;{font}">
+                <tr><td style="height:5px;font-size:0;line-height:0;background:#173150;">
+                <div style="width:10%;height:5px;background:#ff730e;"></div>
+                </td></tr>
+                <tr><td style="padding:20px 5% 22px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed;">
+                    <tr>
+                    <td style="{font}font-size:14px;line-height:22px;color:#52647a;">
+                        <b style="color:#124a95;">유안타증권</b>&nbsp; IT전략팀
+                    </td>
+                    <td align="right" style="{font}font-size:14px;color:#52647a;">{date_label}</td>
+                    </tr>
+                </table>
+                <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed;">
+                    <tr>
+                    <td width="75%" valign="middle" style="{font}padding-top:10px;">
+                        <img src="{img_header}" alt="Newsletter" width="450" style="display:block;width:96%;max-width:450px;height:auto;border:0;">
+                        <div style="{font}font-size:25px;line-height:36px;font-weight:bold;letter-spacing:-1px;color:#13253e;">
+                        금융 &amp; IT 뉴스 클리핑 <span style="font-size:20px;color:#1763b9;">Weekly</span>
+                        </div>
+                    </td>
+                    <td width="25%" valign="middle" align="right" style="padding-top:10px;">
+                        <img src="{img_header_pic}" alt="We Create Fortune" width="146" style="display:block;width:100%;max-width:146px;height:auto;border:0;">
+                    </td>
+                    </tr>
+                </table>
+                </td></tr>
+                <tr><td bgcolor="#eef5fe" style="{font}padding:12px 5%;font-size:14px;line-height:22px;color:#354d70;">
+                기사 제목을 클릭하시면 원문을 확인하실 수 있습니다.
+                </td></tr>
+                <tr><td style="padding:0 5%;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;">
+                <tbody>
+            '''
 
             i = 0
 
             while i <= len(news_dict)-1:
                 if count_item1 > 0 and i < count_item1:
                     if i == 0:
-                    #     email_text += '''<tr><td><br></td></tr>
-                    #                 <tr>
-                    #                 <td align= "center">
-                    #                                     <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
-                    #                                     <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #증권사 + 서비스 + 도입 </span></h2><br><br>
-                    #                                     </td>
-                    #                                     </tr>
-                    #                 <tr>
-                    #                                     <td align= "left">'''
-                    
-                    # item = news_dict[i]
-                    # summary = " ".join((item.get("news_contents") or "").split())
-                    # email_text += (
-                    #     '<span style="font-size:14pt;font-weight:bold;">'
-                    #     f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
-                    #     'style="color:#0958b0;text-decoration:none;">'
-                    #     f'{escape(item["news_title"])}</a> ↗</span><br>'
-
-                    #     '<span style="font-size:10pt;color:#61728a;">'
-                    #     f'{escape(item.get("press_name") or "")} '
-                    #     f'{escape(item.get("news_before") or "")}</span>'
-
-                    #     '<div class="news-summary" '
-                    #     'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
-                    #     f'{escape(summary)}</div><br>'
-                    # )
                         # 증권사 + 서비스 + 도입
                         if i > 0:
                             email_text += '</td></tr>'
