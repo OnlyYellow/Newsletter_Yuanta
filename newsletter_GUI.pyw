@@ -299,7 +299,8 @@ class AutomationGUI:
             if os.path.exists(filepath):
                 with open(filepath, "rb") as image_file:
                     encoded_string = base64.b64encode(image_file.read()).decode('utf-8')
-                    return f"data:image/png;base64,{encoded_string}"
+                    mime = "image/jpeg" if filepath.lower().endswith((".jpg", ".jpeg")) else "image/png"
+                    return f"data:{mime};base64,{encoded_string}"
             else:
                 self.add_log(f"이미지 누락: {filepath}")
                 return ""
@@ -1020,57 +1021,8 @@ class AutomationGUI:
             img_divider = self.image_to_base64(resource_path("images/Divider_Bar.png"))
             img_footer = self.image_to_base64(resource_path("images/End_Bar.png"))
             font = "font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', Arial, sans-serif;"
-
-#             email_text = '''
-#                         <link href="https://fonts.googleapis.com" rel="preconnect">
-#             <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="">
-#             <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&amp;display=swap" rel="stylesheet"> 
-#             <style> a { color: #3333cc;  text-decoration: none;  }
-#                     a:visited { color: #995466;    } </style> 
-#             <body>
-#                 <table width="100%">
-#                     <tbody>
-#                         <tr>
-#                             <td class="wrapper" width="800" align="center"><table width="100%">
-# <tbody>
-# <tr>
-# <td class="wrapper" width="800" align="center"> <!-- Header image --> 
-# <table class="section header" cellpadding="0" cellspacing="0" width="800">
-# <tbody>
-# <tr>
-# <td class="column" width="600"> <!-- Left side with image and text --> 
-# <table class="">
-# <tbody>
-# <tr>
-# <td align="left"> <img src="'''+ img_header +'''" alt="Newsletter_Title" width="600" /> 
-# <h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 20pt;"> 금융 &amp; IT 뉴스 클리핑 Weekly </span><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 12pt;">('''+ establish_date + ''')</span></h2> <span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 11pt; color:#008080; text-align:left;"><br />
-# 본 메일은 키워드 뉴스 검색으로 발행되는 유안타증권 IT본부 뉴스레터 입니다. <br />
-#  개선 의견이나 불편 사항은 회신 주시기 바랍니다.</span></td>
-# </tr>
-# </tbody>
-# </table></td>
-# <td class="column" width="200"> 
-# <p><br /></p> 
-# <p><br /></p> 
-# <p><br /></p><img src="'''+ img_header_pic +'''" style="border: 0px solid rgb(0, 0, 0); width: 155px; height: 165px; vertical-align: bottom; float: right;" title="" alt="" class="" /><br />
- 
-# <div style="text-align: center;">
-# <p><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 9pt; color:#A4A4A4; font-style: italic;"><br />
-# <br /><br />
-# &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span></p>
-# <p><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 9pt; color:#A4A4A4; font-style: italic;"><br /><br /><br /><br /><br /><br /><br />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;유안타증권 IT전략팀<br />
-#  &nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;since 2021.10</span></p></div></td>
-# </tr>
-# </tbody>
-# </table> </td>
-# </tr>
-# </tbody>
-# <tbody>
-# <tr>
-# <td class="wrapper" width="800" align="center"> <!-- Header image --> 
-# <table class="section header" cellpadding="0" cellspacing="0" width="800">
-# <tbody>'''
             date_label = now.strftime('%Y. %m. %d.') + ' (' + '월화수목금토일'[now.weekday()] + ')'
+
             email_text = f'''
                 <body style="margin:0;padding:0;background:#edf1f6;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#edf1f6">
