@@ -1225,42 +1225,12 @@ class AutomationGUI:
                      
                 elif count_item6 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6:
                     if i == count_item1+count_item2+count_item3+count_item4+count_item5:
-                        email_text += '''</td>
-                                                    </tr><tr><td><br></td></tr>
-                                                    <tr>
-                                <td align= "center">
-                                                        <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
-                                                        <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #금융 + 해킹 + 침해 </span></h2><br><br>
-                                                        </td>
-                                                        </tr>
-                                <tr>
-                                                        <td align= "left">'''
-
-                    item = news_dict[i]
-                    summary = " ".join((item.get("news_contents") or "").split())
-                    email_text += (
-                        '<span style="font-size:14pt;font-weight:bold;">'
-                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" '
-                        'style="color:#0958b0;text-decoration:none;">'
-                        f'{escape(item["news_title"])}</a> ↗</span><br>'
-
-                        '<span style="font-size:10pt;color:#61728a;">'
-                        f'{escape(item.get("press_name") or "")} '
-                        f'{escape(item.get("news_before") or "")}</span>'
-
-                        '<div class="news-summary" '
-                        'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
-                        f'{escape(summary)}</div><br>'
-                    )
-                  
-                elif count_item7 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7:
-                    if i == count_item1+count_item2+count_item3+count_item4+count_item5+count_item6:
                     #     email_text += '''</td>
                     #                                 </tr><tr><td><br></td></tr>
                     #                                 <tr>
                     #             <td align= "center">
                     #                                     <img src="'''+ img_divider +'''" alt="Divider" width="800"  height="20"/>
-                    #                                     <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #증권사 + 핀테크 + AI </span></h2><br><br>
+                    #                                     <br><br><br><h2><span style="font-family: David,'Noto Sans KR', sans-serif; font-size: 16pt;"> #금융 + 해킹 + 침해 </span></h2><br><br>
                     #                                     </td>
                     #                                     </tr>
                     #             <tr>
@@ -1282,6 +1252,38 @@ class AutomationGUI:
                     #     'style="font-size:11pt;line-height:1.6;color:#3e4b60;">'
                     #     f'{escape(summary)}</div><br>'
                     # )
+                        # 금융 + 해킹 + 침해
+                        if i > 0:
+                            email_text += '</td></tr>'
+                        email_text += f'''
+                        <tr>
+                            <td align="left" style="padding-top:26px;">
+                                <h2 style="{font}margin:0;padding:0;font-size:22px;font-weight:700;line-height:32px;color:#132743;letter-spacing:-0.8px;">#금융 + 해킹 + 침해</h2>
+                            </td>
+                            <td width="52" align="right" style="{font}padding-top:26px;font-size:14px;font-weight:bold;color:#51637b;">
+                                <span class="section-count">{count_item6}건</span>
+                            </td>
+                        </tr>
+                        <tr><td colspan="2" align="left" style="{font}font-size:0;line-height:0;word-break:keep-all;overflow-wrap:anywhere;">
+                        <img src="{img_divider}" alt="" width="668" height="17" style="display:block;border:0;width:100%;height:17px;">'''
+
+                    item = news_dict[i]
+                    summary = " ".join((item.get("news_contents") or "").split())
+                    source = " · ".join(filter(None, [item.get("press_name"), item.get("news_before")]))
+                    email_text += (
+                        f'<span style="display:block;{font}padding-top:13px;font-size:20px;line-height:30px;font-weight:700;color:#0958b0;letter-spacing:-0.6px;">'
+                        f'<a href="{escape(item["news_URL"], quote=True)}" target="_blank" rel="noopener noreferrer" '
+                        f'style="{font}font-size:20px;line-height:30px;font-weight:700;color:#0958b0;text-decoration:none;">'
+                        f'{escape(item["news_title"])}</a>&nbsp;↗</span>'
+                        f'<span style="display:block;{font}font-size:13px;line-height:21px;padding-top:3px;color:#61728a;">'
+                        f'{escape(source)}</span>'
+                        f'<div class="news-summary" style="{font}font-size:16px;line-height:26px;'
+                        'letter-spacing:-0.35px;color:#3e4b60;padding:6px 0 16px;border-bottom:1px solid #dce5f0;">'
+                        f'{escape(summary)}</div>'
+                    )
+                  
+                elif count_item7 > 0 and i < count_item1+count_item2+count_item3+count_item4+count_item5+count_item6+count_item7:
+                    if i == count_item1+count_item2+count_item3+count_item4+count_item5+count_item6:
                         # 증권사 + 핀테크 + AI
                         if i > 0:
                             email_text += '</td></tr>'
